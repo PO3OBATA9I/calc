@@ -37,17 +37,15 @@
             this.buttonSeven = new System.Windows.Forms.Button();
             this.buttonEight = new System.Windows.Forms.Button();
             this.buttonNine = new System.Windows.Forms.Button();
-            this.button7 = new System.Windows.Forms.Button();
+            this.buttonDel = new System.Windows.Forms.Button();
             this.buttonMult = new System.Windows.Forms.Button();
             this.buttonRazdelet = new System.Windows.Forms.Button();
-            this.buttonidk = new System.Windows.Forms.Button();
             this.buttonZero = new System.Windows.Forms.Button();
             this.buttonMinus = new System.Windows.Forms.Button();
             this.buttonPlus = new System.Windows.Forms.Button();
-            this.button17 = new System.Windows.Forms.Button();
-            this.button18 = new System.Windows.Forms.Button();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.Result = new System.Windows.Forms.Label();
+            this.buttonEquals = new System.Windows.Forms.Button();
+            this.buttonDot = new System.Windows.Forms.Button();
+            this.Result = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // buttonOne
@@ -140,23 +138,25 @@
             this.buttonNine.UseVisualStyleBackColor = true;
             this.buttonNine.Click += new System.EventHandler(this.buttonZero_Click);
             // 
-            // button7
+            // buttonDel
             // 
-            this.button7.Location = new System.Drawing.Point(24, 70);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(30, 30);
-            this.button7.TabIndex = 9;
-            this.button7.Text = "C";
-            this.button7.UseVisualStyleBackColor = true;
+            this.buttonDel.Location = new System.Drawing.Point(135, 274);
+            this.buttonDel.Name = "buttonDel";
+            this.buttonDel.Size = new System.Drawing.Size(30, 30);
+            this.buttonDel.TabIndex = 9;
+            this.buttonDel.Text = "C";
+            this.buttonDel.UseVisualStyleBackColor = true;
+            this.buttonDel.Click += new System.EventHandler(this.buttonDel_Click);
             // 
             // buttonMult
             // 
-            this.buttonMult.Location = new System.Drawing.Point(198, 79);
+            this.buttonMult.Location = new System.Drawing.Point(198, 274);
             this.buttonMult.Name = "buttonMult";
             this.buttonMult.Size = new System.Drawing.Size(30, 30);
             this.buttonMult.TabIndex = 10;
             this.buttonMult.Text = "*";
             this.buttonMult.UseVisualStyleBackColor = true;
+            this.buttonMult.Click += new System.EventHandler(this.buttonMult_Click);
             // 
             // buttonRazdelet
             // 
@@ -166,15 +166,7 @@
             this.buttonRazdelet.TabIndex = 11;
             this.buttonRazdelet.Text = "/";
             this.buttonRazdelet.UseVisualStyleBackColor = true;
-            // 
-            // buttonidk
-            // 
-            this.buttonidk.Location = new System.Drawing.Point(81, 70);
-            this.buttonidk.Name = "buttonidk";
-            this.buttonidk.Size = new System.Drawing.Size(30, 30);
-            this.buttonidk.TabIndex = 12;
-            this.buttonidk.Text = "x";
-            this.buttonidk.UseVisualStyleBackColor = true;
+            this.buttonRazdelet.Click += new System.EventHandler(this.buttonRazdelet_Click);
             // 
             // buttonZero
             // 
@@ -194,6 +186,7 @@
             this.buttonMinus.TabIndex = 14;
             this.buttonMinus.Text = "-";
             this.buttonMinus.UseVisualStyleBackColor = true;
+            this.buttonMinus.Click += new System.EventHandler(this.buttonMinus_Click);
             // 
             // buttonPlus
             // 
@@ -205,57 +198,53 @@
             this.buttonPlus.UseVisualStyleBackColor = true;
             this.buttonPlus.Click += new System.EventHandler(this.buttonPlus_Click);
             // 
-            // button17
+            // buttonEquals
             // 
-            this.button17.Location = new System.Drawing.Point(198, 274);
-            this.button17.Name = "button17";
-            this.button17.Size = new System.Drawing.Size(30, 30);
-            this.button17.TabIndex = 16;
-            this.button17.Text = "=";
-            this.button17.UseVisualStyleBackColor = true;
+            this.buttonEquals.Location = new System.Drawing.Point(24, 81);
+            this.buttonEquals.Name = "buttonEquals";
+            this.buttonEquals.Size = new System.Drawing.Size(204, 30);
+            this.buttonEquals.TabIndex = 16;
+            this.buttonEquals.Text = "=";
+            this.buttonEquals.UseVisualStyleBackColor = true;
+            this.buttonEquals.Click += new System.EventHandler(this.buttonEquals_Click);
             // 
-            // button18
+            // buttonDot
             // 
-            this.button18.Location = new System.Drawing.Point(81, 274);
-            this.button18.Name = "button18";
-            this.button18.Size = new System.Drawing.Size(30, 30);
-            this.button18.TabIndex = 17;
-            this.button18.Text = ",";
-            this.button18.UseVisualStyleBackColor = true;
-            // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(24, 26);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.ReadOnly = true;
-            this.textBox1.Size = new System.Drawing.Size(214, 20);
-            this.textBox1.TabIndex = 18;
+            this.buttonDot.Location = new System.Drawing.Point(81, 274);
+            this.buttonDot.Name = "buttonDot";
+            this.buttonDot.Size = new System.Drawing.Size(30, 30);
+            this.buttonDot.TabIndex = 17;
+            this.buttonDot.Text = ",";
+            this.buttonDot.UseVisualStyleBackColor = true;
+            this.buttonDot.Click += new System.EventHandler(this.buttonDot_Click);
             // 
             // Result
             // 
-            this.Result.AutoSize = true;
-            this.Result.Location = new System.Drawing.Point(203, 29);
+            this.Result.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.Result.Location = new System.Drawing.Point(24, 12);
+            this.Result.Multiline = true;
             this.Result.Name = "Result";
-            this.Result.Size = new System.Drawing.Size(0, 13);
-            this.Result.TabIndex = 19;
+            this.Result.ReadOnly = true;
+            this.Result.ShortcutsEnabled = false;
+            this.Result.Size = new System.Drawing.Size(204, 47);
+            this.Result.TabIndex = 18;
+            this.Result.TabStop = false;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LemonChiffon;
-            this.ClientSize = new System.Drawing.Size(261, 316);
+            this.ClientSize = new System.Drawing.Size(253, 316);
             this.Controls.Add(this.Result);
-            this.Controls.Add(this.textBox1);
-            this.Controls.Add(this.button18);
-            this.Controls.Add(this.button17);
+            this.Controls.Add(this.buttonDot);
+            this.Controls.Add(this.buttonEquals);
             this.Controls.Add(this.buttonPlus);
             this.Controls.Add(this.buttonMinus);
             this.Controls.Add(this.buttonZero);
-            this.Controls.Add(this.buttonidk);
             this.Controls.Add(this.buttonRazdelet);
             this.Controls.Add(this.buttonMult);
-            this.Controls.Add(this.button7);
+            this.Controls.Add(this.buttonDel);
             this.Controls.Add(this.buttonNine);
             this.Controls.Add(this.buttonEight);
             this.Controls.Add(this.buttonSeven);
@@ -283,17 +272,15 @@
         private System.Windows.Forms.Button buttonSeven;
         private System.Windows.Forms.Button buttonEight;
         private System.Windows.Forms.Button buttonNine;
-        private System.Windows.Forms.Button button7;
         private System.Windows.Forms.Button buttonMult;
         private System.Windows.Forms.Button buttonRazdelet;
-        private System.Windows.Forms.Button buttonidk;
+        private System.Windows.Forms.Button buttonDel;
         private System.Windows.Forms.Button buttonZero;
         private System.Windows.Forms.Button buttonMinus;
         private System.Windows.Forms.Button buttonPlus;
-        private System.Windows.Forms.Button button17;
-        private System.Windows.Forms.Button button18;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Label Result;
+        private System.Windows.Forms.Button buttonEquals;
+        private System.Windows.Forms.Button buttonDot;
+        private System.Windows.Forms.TextBox Result;
     }
 }
 
